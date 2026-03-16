@@ -1,0 +1,18 @@
+[
+  { "label": "Language",      "skill": "Python",       "level": "PROFICIENT — PRIMARY",  "rot": "-1.2deg" },
+  { "label": "Framework",     "skill": "Django",        "level": "PROFICIENT — PRIMARY",  "rot": "1.5deg"  },
+  { "label": "Language",      "skill": "PHP",           "level": "PROFICIENT",            "rot": "-2deg"   },
+  { "label": "Framework",     "skill": "CodeIgniter",   "level": "PROFICIENT",            "rot": "1deg"    },
+  { "label": "Framework",     "skill": "Laravel",       "level": "PROFICIENT",            "rot": "-1.5deg" },
+  { "label": "Language",      "skill": "JavaScript",    "level": "PROFICIENT",            "rot": "2deg"    },
+  { "label": "Database",      "skill": "PostgreSQL",    "level": "ADVANCED",              "rot": "2.2deg"  },
+  { "label": "Database",      "skill": "MySQL",         "level": "ADVANCED",              "rot": "-1.8deg" },
+  { "label": "Frontend",      "skill": "Bootstrap",     "level": "PROFICIENT",            "rot": "1.8deg"  },
+  { "label": "Tool",          "skill": "Power BI",      "level": "WORKING",               "rot": "-2.5deg" },
+  { "label": "Concept",       "skill": "API Design",    "level": "PROFICIENT",            "rot": "1.2deg"  },
+  { "label": "Tool",          "skill": "Git",           "level": "PROFICIENT",            "rot": "-1deg"   },
+  { "label": "Learning",      "skill": "Flutter",       "level": "LEARNING — MOBILE DEV", "rot": "2.3deg"  },
+  { "label": "Learning",      "skill": "TypeScript",    "level": "LEARNING",              "rot": "-1.6deg" },
+  { "label": "Learning",      "skill": "Kubernetes",    "level": "LEARNING — DEVOPS",     "rot": "1.4deg"  },
+  { "label": "Language",      "skill": "Go",            "level": "EXPLORING",             "rot": "-2.2deg" }
+]

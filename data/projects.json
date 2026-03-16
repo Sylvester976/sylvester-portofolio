@@ -1,0 +1,175 @@
+[
+  {
+    "id": "f-efns",
+    "caseNumber": "CASE-001",
+    "operation": "OPERATION: EFNS",
+    "status": "LIVE",
+    "statusType": "live",
+    "color": "#c0392b",
+    "folderClass": "f1",
+    "title": "Foreign Nationals System",
+    "shortDesc": "National platform for foreigners in Kenya to apply for work permits, permanent residency, citizenship, re-entry passes and more.",
+    "client": "Kenya Department of Immigration Services",
+    "period": "CASE-001 · LIVE SYSTEM",
+    "liveUrl": "https://fns.immigration.go.ke/",
+    "isInternal": false,
+    "brief": [
+      { "label": "Mission", "value": "A national e-government platform for foreign nationals in Kenya to apply for immigration permits and services online — replacing manual processes." },
+      { "label": "Services", "value": "Work permits, permanent residency, citizenship, foreign national certificates, re-entry passes, and visitor pass extensions." },
+      { "label": "Client", "value": "Kenya Department of Immigration Services." },
+      { "label": "Status", "value": "Live at fns.immigration.go.ke" }
+    ],
+    "technical": [
+      { "label": "Backend", "value": "PHP / CodeIgniter — MVC application architecture" },
+      { "label": "Database", "value": "MySQL — structured permit records & application tracking" },
+      { "label": "Frontend", "value": "Bootstrap + JavaScript — responsive applicant portal" },
+      { "label": "Server", "value": "Apache — production deployment & configuration" },
+      { "label": "Integration", "value": "Government identity & payment APIs" }
+    ],
+    "stats": [
+      { "num": "6+", "label": "Service Types" },
+      { "num": "GOK", "label": "Client" },
+      { "num": "Live", "label": "Status" }
+    ],
+    "tags": ["PHP", "CodeIgniter", "MySQL", "Bootstrap", "JavaScript", "Apache"],
+    "evidence": "SYSTEM SCREENSHOT\nEVIDENCE #A01"
+  },
+  {
+    "id": "f-devlink",
+    "caseNumber": "CASE-002",
+    "operation": "OPERATION: DEVLINK",
+    "status": "LIVE",
+    "statusType": "live",
+    "color": "#1a4a6b",
+    "folderClass": "f2",
+    "title": "Devlink Platform",
+    "shortDesc": "Kenya's Software Ecosystem Platform — structured support for startups, developers and tech firms. Registration, resources, and collaboration hub.",
+    "client": "State Dept. of ICT & Digital Economy",
+    "period": "CASE-002 · LIVE SYSTEM",
+    "liveUrl": "https://devlink.ict.go.ke/",
+    "isInternal": false,
+    "brief": [
+      { "label": "Mission", "value": "Kenya's Software Ecosystem Platform — a centralised hub providing structured support for software startups, individual developers, and established tech firms." },
+      { "label": "Features", "value": "Business registration flows, resource access, collaboration tools, innovation promotion, and mentorship programme support." },
+      { "label": "Client", "value": "State Dept. of ICT & Digital Economy." },
+      { "label": "Status", "value": "Live at devlink.ict.go.ke" }
+    ],
+    "technical": [
+      { "label": "Backend", "value": "Python / Django — modular application architecture" },
+      { "label": "Frontend", "value": "JavaScript + Bootstrap — responsive UI" },
+      { "label": "Database", "value": "PostgreSQL — multi-entity data model" },
+      { "label": "Auth", "value": "Multi-role user accounts (applicant + admin)" }
+    ],
+    "stats": [
+      { "num": "ICT", "label": "Ministry" },
+      { "num": "Gov", "label": "Platform" },
+      { "num": "Live", "label": "Status" }
+    ],
+    "tags": ["Django", "JavaScript", "PostgreSQL", "Bootstrap"],
+    "evidence": "PLATFORM SCREENSHOT\nEVIDENCE #B02"
+  },
+  {
+    "id": "f-summit",
+    "caseNumber": "CASE-003",
+    "operation": "OPERATION: SUMMIT",
+    "status": "LIVE",
+    "statusType": "live",
+    "color": "#1a5a2a",
+    "folderClass": "f3",
+    "title": "Software Summit Portal",
+    "shortDesc": "Web app for Kenya Software Summit 2025. Participant & exhibitor registration, dynamic badge generation with colour-coded categories and audit logs.",
+    "client": "Kenya Software Summit 2025",
+    "period": "CASE-003 · LIVE SYSTEM",
+    "liveUrl": "https://softwaresummit.go.ke/",
+    "isInternal": false,
+    "brief": [
+      { "label": "Mission", "value": "Centralised management system for the Kenya Software Summit 2025 — covering participants, exhibitors, sponsors, and event logistics." },
+      { "label": "Features", "value": "Participant & exhibitor registration, dynamic badge generation with colour-coded categories, badge reprint support, full audit log of all print activities." },
+      { "label": "Users", "value": "Applicants, administrators, event staff." },
+      { "label": "Status", "value": "Live at softwaresummit.go.ke" }
+    ],
+    "technical": [
+      { "label": "Backend", "value": "Python / Django — role-based admin system" },
+      { "label": "Database", "value": "MySQL — attendee & exhibitor records" },
+      { "label": "Frontend", "value": "Bootstrap + JavaScript — responsive event portal" },
+      { "label": "Badge engine", "value": "Dynamic PDF generation, colour-coded by category" },
+      { "label": "Audit", "value": "Full logging of all badge print and reprint activity" }
+    ],
+    "stats": [
+      { "num": "2025", "label": "Summit Year" },
+      { "num": "4", "label": "User Roles" },
+      { "num": "Live", "label": "Status" }
+    ],
+    "tags": ["Django", "Python", "MySQL", "Bootstrap", "JavaScript", "PDF Gen"],
+    "evidence": "BADGE SYSTEM\nEVIDENCE #C03"
+  },
+  {
+    "id": "f-kaa",
+    "caseNumber": "CASE-004",
+    "operation": "OPERATION: KAA IDMS",
+    "status": "ENTERPRISE",
+    "statusType": "enterprise",
+    "color": "#5a3a1a",
+    "folderClass": "f4",
+    "title": "KAA IDMS",
+    "shortDesc": "Kenya Airports Authority Identity Management System. Secure staff and access identity management across Kenya's major airports.",
+    "client": "Kenya Airports Authority",
+    "period": "CASE-004 · ENTERPRISE",
+    "liveUrl": null,
+    "isInternal": true,
+    "brief": [
+      { "label": "Mission", "value": "A secure identity and access management platform for the Kenya Airports Authority — managing staff identities, access control, and credentials across Kenya's major airports." },
+      { "label": "Scope", "value": "Multi-airport deployment. Strict access control, secure data handling, and multi-user administrative workflows." },
+      { "label": "Client", "value": "Kenya Airports Authority (KAA)." },
+      { "label": "Status", "value": "Internal enterprise system." }
+    ],
+    "technical": [
+      { "label": "Backend", "value": "PHP / CodeIgniter — MVC enterprise architecture" },
+      { "label": "Database", "value": "MySQL — identity records & access logs" },
+      { "label": "Frontend", "value": "Bootstrap + JavaScript — admin dashboard" },
+      { "label": "Auth", "value": "Role-based access control, session management" },
+      { "label": "Security", "value": "Audit trails, data integrity, availability monitoring" }
+    ],
+    "stats": [
+      { "num": "KAA", "label": "Client" },
+      { "num": "Multi", "label": "Airport" },
+      { "num": "Secure", "label": "Auth System" }
+    ],
+    "tags": ["PHP", "CodeIgniter", "MySQL", "Bootstrap", "JavaScript", "RBAC"],
+    "evidence": "SYSTEM ARCHITECTURE\nEVIDENCE #D04"
+  },
+  {
+    "id": "f-ufaa",
+    "caseNumber": "CASE-005",
+    "operation": "OPERATION: UFAA PORTAL",
+    "status": "LIVE",
+    "statusType": "live",
+    "color": "#4a1a5a",
+    "folderClass": "f5",
+    "title": "UFAA Job Portal",
+    "shortDesc": "Job portal for the Unclaimed Financial Authority of Kenya. Handles job listings, applicant management, shortlisting workflows and HR administration.",
+    "client": "Unclaimed Financial Authority of Kenya",
+    "period": "CASE-005 · LIVE SYSTEM",
+    "liveUrl": "https://careers.ufaa.go.ke/",
+    "isInternal": false,
+    "brief": [
+      { "label": "Mission", "value": "A full recruitment management system for the Unclaimed Financial Authority of Kenya — streamlining job postings, applications, and HR administrative workflows." },
+      { "label": "Features", "value": "Job listings management, applicant portal, shortlisting workflows, interview scheduling, and HR admin dashboard." },
+      { "label": "Client", "value": "Unclaimed Financial Authority of Kenya (UFAA)." },
+      { "label": "Status", "value": "Live at careers.ufaa.go.ke" }
+    ],
+    "technical": [
+      { "label": "Backend", "value": "Python / Django — structured recruitment workflows" },
+      { "label": "Database", "value": "PostgreSQL — applicant & job records" },
+      { "label": "Frontend", "value": "Bootstrap + JavaScript — responsive applicant portal" },
+      { "label": "Admin", "value": "Multi-level HR management dashboards" }
+    ],
+    "stats": [
+      { "num": "UFAA", "label": "Client" },
+      { "num": "HR", "label": "Module" },
+      { "num": "Live", "label": "Status" }
+    ],
+    "tags": ["Django", "Python", "PostgreSQL", "Bootstrap", "JavaScript"],
+    "evidence": "PORTAL INTERFACE\nEVIDENCE #E05"
+  }
+]

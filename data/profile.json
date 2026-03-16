@@ -1,0 +1,44 @@
+{
+  "name": "Sylvester Otieno",
+  "fullName": "Sylvester Otieno Nyabenge",
+  "title": "ICT Officer & Software Developer",
+  "department": "State Dept. of ICT & Digital Economy",
+  "division": "Software Division",
+  "location": "Nairobi, Kenya",
+  "yearsActive": "4+",
+  "email": "officialotienosylvester@gmail.com",
+  "phone": "+254 799 463 715",
+  "github": "https://github.com/Sylvester976",
+  "linkedin": "https://www.linkedin.com/in/sylvester-otieno/",
+  "caseFile": "ICT-001-SO",
+  "openedYear": "2021",
+  "roles": [
+    "ICT Officer & Software Developer",
+    "Backend Engineer",
+    "Django / Python Developer",
+    "Government Systems Architect",
+    "Digital Transformation Engineer"
+  ],
+  "summary": "Builds secure government platforms used by thousands of Kenyans. Specialises in backend systems and APIs for public sector digital transformation. Reliable, meticulous, and delivery-focused.",
+  "bio": [
+    "BSc Computer Technology from Multimedia University of Kenya (2017–2021).",
+    "Currently an ICT Officer at the State Dept. of ICT & Digital Economy, Software Division.",
+    "Previously at Futuristic Ltd (2022–2025) building enterprise web systems.",
+    "Interested in digital government transformation, startup ecosystems & secure architecture."
+  ],
+  "capabilities": [
+    { "label": "Languages", "value": "Python, PHP, JavaScript, Go (exploring)" },
+    { "label": "Frameworks", "value": "Django, Laravel, CodeIgniter, Bootstrap" },
+    { "label": "Databases", "value": "PostgreSQL, MySQL" },
+    { "label": "Currently Learning", "value": "Mobile dev (Flutter), Advanced frontend, Kubernetes" },
+    { "label": "Also", "value": "Power BI, Git, API Design, secure system architecture" }
+  ],
+  "timeline": [
+    { "year": "2017", "event": "Enrolled BSc\nComputer Tech.\nMultimedia Uni." },
+    { "year": "2019", "event": "Attaché at KBC\n& KNBS. First\nreal deployments." },
+    { "year": "2021", "event": "DB Attaché at\nBetter SMS.\nGraduated." },
+    { "year": "2022", "event": "Software Dev\nat Futuristic Ltd.\nKAA IDMS, EFNS." },
+    { "year": "2025", "event": "ICT Officer,\nState Dept. ICT.\nDevlink, Summit." }
+  ],
+  "fieldNotes": "Subject has a rare combination of engineering depth and policy awareness. Builds systems that real people depend on — millions of them. Observed drafting TORs at 9am and debugging production servers at 9pm. Approach with: national-scale problems."
+}
