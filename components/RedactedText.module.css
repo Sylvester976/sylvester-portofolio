@@ -1,0 +1,72 @@
+/* Redaction bars (UI_DESIGN_REFERENCE.md §3, "Redactions").
+   Two background layers: the ink bar on top, a red highlighter underneath. Revealing shrinks
+   the ink layer to nothing from the right, so the highlighter and the words show through.
+   box-decoration-break: clone gives every wrapped line its own bar. */
+
+.bar {
+  cursor: pointer;
+  padding: .06em .22em;
+  margin: 0 -.06em;
+  border-radius: 1px 2px 1px 3px;
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+  background-image:
+    linear-gradient(var(--ink), var(--ink)),
+    linear-gradient(var(--highlight), var(--highlight));
+  background-repeat: no-repeat;
+  background-position: right center, 0 0;
+  background-size: 100% 100%, 100% 100%;
+  color: transparent;
+  transition:
+    background-size .6s var(--ease-in-out),
+    color .3s ease .18s;
+  -webkit-tap-highlight-color: transparent;
+}
+
+/* the bar peels back a little to invite a click */
+.bar:hover:not([data-revealed]) { background-size: 93% 100%, 100% 100%; }
+
+.bar[data-revealed] {
+  background-size: 0% 100%, 100% 100%;
+  color: var(--red-text);
+}
+
+.bar:focus-visible { outline: 2px solid var(--red); outline-offset: 2px; }
+
+.wrap { position: relative; }
+
+.controls {
+  display: flex; flex-wrap: wrap; align-items: center; gap: .5rem 1rem;
+  margin-top: .75rem;
+}
+
+.toggleAll {
+  min-height: 36px; padding: 6px 12px;
+  font-family: var(--font-mono), monospace; font-size: 12px; font-weight: 700;
+  letter-spacing: .12em; text-transform: uppercase;
+  color: var(--text); border: 1px solid var(--rule);
+  transition: background-color .2s, color .2s, border-color .2s;
+}
+.toggleAll:hover { background: var(--ink); color: var(--paper); border-color: var(--ink); }
+
+.count {
+  font-family: var(--font-mono), monospace; font-size: 11px; letter-spacing: .1em;
+  color: var(--muted); text-transform: uppercase;
+}
+
+.stamp {
+  position: absolute; right: 2%; top: 18%;
+  pointer-events: none;
+  font-family: var(--font-typewriter), serif; font-size: clamp(22px, 5vw, 30px);
+  letter-spacing: .16em; text-transform: uppercase;
+  color: var(--red); border: 3px double var(--red);
+  padding: 4px 14px;
+  opacity: .82;
+  mix-blend-mode: multiply;
+  transform: rotate(-8deg);
+  animation: stampIn .45s var(--ease-out) both;
+}
+
+@media (pointer: coarse) {
+  .toggleAll { min-height: 44px; }
+}

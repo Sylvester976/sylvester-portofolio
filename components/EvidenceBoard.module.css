@@ -1,0 +1,95 @@
+.board {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 400px), 1fr));
+  gap: 1.9rem 1.75rem;
+  align-items: start;
+}
+
+.card {
+  position: relative;
+  background: var(--paper);
+  border: 1px solid var(--rule);
+  box-shadow: var(--shadow-1);
+}
+.wide { grid-column: 1 / -1; }
+
+.clip {
+  position: absolute; top: -10px; left: 28px;
+  width: 20px; height: 28px;
+  border: 2px solid var(--clip); border-bottom: none; border-radius: 6px 6px 0 0;
+}
+
+.cardHead {
+  display: flex; align-items: center; justify-content: space-between; gap: 1rem;
+  padding: .7rem 1rem;
+  background: var(--ink);
+}
+.cardHead h3 {
+  font-family: var(--font-mono), monospace; font-size: 11px; font-weight: 700;
+  letter-spacing: .16em; text-transform: uppercase; color: var(--on-ink-2);
+}
+.cardHead span {
+  font-family: var(--font-mono), monospace; font-size: 11px; letter-spacing: .1em; color: var(--on-ink-muted);
+}
+
+.cardBody { padding: 1.15rem 1.1rem 1.1rem; }
+
+/* sticky note: tape on top instead of a coloured side stripe */
+.card[data-variant="note"] { background: #fbf3c9; transform: rotate(.6deg); }
+.card[data-variant="note"] .cardHead { background: transparent; border-bottom: 1px dashed rgba(26, 22, 18, .25); }
+.card[data-variant="note"] .cardHead h3 { color: var(--text-2); }
+.card[data-variant="note"] .cardHead span { color: var(--muted); }
+.card[data-variant="note"] .clip {
+  left: 50%; top: -12px; width: 96px; height: 22px;
+  transform: translateX(-50%) rotate(-2deg);
+  border: 0; border-radius: 0; background: rgba(255, 235, 150, .7);
+}
+
+.note p {
+  font-family: var(--font-typewriter), serif; font-size: 15px; line-height: 1.75; color: var(--text-2);
+}
+
+.list { list-style: none; display: grid; gap: .75rem; }
+.list li {
+  position: relative; padding-left: 1rem;
+  font-family: var(--font-mono), monospace; font-size: 13px; line-height: 1.65; color: var(--text-2);
+}
+.list li::before {
+  content: ""; position: absolute; left: 0; top: .62em;
+  width: 5px; height: 5px; border-radius: 50%; background: var(--muted);
+}
+.list strong { color: var(--text); }
+
+.timeline {
+  list-style: none;
+  display: grid; grid-auto-flow: column; grid-auto-columns: minmax(150px, 1fr);
+  overflow-x: auto; overscroll-behavior-x: contain;
+  padding: .25rem 0 .5rem;
+  scroll-snap-type: x proximity;
+}
+.timeline li {
+  position: relative; padding: 0 1.25rem 0 0; scroll-snap-align: start;
+  border-top: 2px solid var(--rule); padding-top: .85rem;
+}
+.timeline li::before {
+  content: ""; position: absolute; top: -6px; left: 0;
+  width: 10px; height: 10px; border-radius: 50%;
+  background: var(--paper); border: 2px solid var(--muted);
+}
+.timeline li[data-current]::before { background: var(--red); border-color: var(--red); }
+.year {
+  display: block;
+  font-family: var(--font-mono), monospace; font-size: 13px; font-weight: 700;
+  letter-spacing: .1em; color: var(--red-text);
+}
+.event {
+  display: block; margin-top: .3rem;
+  font-family: var(--font-mono), monospace; font-size: 13px; line-height: 1.5; color: var(--text-2);
+}
+.timeline li[data-current] .event { color: var(--text); font-weight: 700; }
+
+@media (max-width: 640px) {
+  .timeline { grid-auto-flow: row; grid-auto-columns: auto; overflow: visible; }
+  .timeline li { border-top: 0; border-left: 2px solid var(--rule); padding: 0 0 1.1rem 1.1rem; }
+  .timeline li::before { top: 3px; left: -6px; }
+}

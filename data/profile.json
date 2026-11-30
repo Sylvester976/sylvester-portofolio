@@ -1,44 +1,110 @@
 {
   "name": "Sylvester Otieno",
   "fullName": "Sylvester Otieno Nyabenge",
-  "title": "ICT Officer & Software Developer",
-  "department": "State Dept. of ICT & Digital Economy",
-  "division": "Software Division",
+  "initials": "SO",
+  "title": "Senior ICT Officer",
+  "department": "State Department for ICT & Digital Economy",
+  "departmentShort": "State Dept. for ICT & Digital Economy",
+  "division": "Digital Products & Services",
   "location": "Nairobi, Kenya",
-  "yearsActive": "4+",
+  "careerStart": "2022-06",
+  "careerStartLabel": "June 2022",
   "email": "officialotienosylvester@gmail.com",
-  "phone": "+254 799 463 715",
   "github": "https://github.com/Sylvester976",
   "linkedin": "https://www.linkedin.com/in/sylvester-otieno/",
+  "website": "https://sylvester-otieno.com",
   "caseFile": "ICT-001-SO",
   "openedYear": "2021",
+  "availability": "Open to collaboration",
   "roles": [
-    "ICT Officer & Software Developer",
-    "Backend Engineer",
-    "Django / Python Developer",
+    "Senior ICT Officer",
+    "Software Engineering Lead",
+    "Backend Engineer · Python, PHP, Go",
     "Government Systems Architect",
     "Digital Transformation Engineer"
   ],
-  "summary": "Builds secure government platforms used by thousands of Kenyans. Specialises in backend systems and APIs for public sector digital transformation. Reliable, meticulous, and delivery-focused.",
+  "lede": "I lead a development team at Kenya's State Department for ICT & Digital Economy. We build the platforms people use to apply for permits, find public-sector jobs and register software businesses: secure by default and built to last.",
+  "summary": "Subject leads a [[software development team]] building [[secure government platforms]] used by thousands of Kenyans. Specialises in [[backend systems, APIs and authentication]] for public-sector digital transformation. Considered [[reliable, meticulous and delivery-focused]]. Approach with national-scale problems.",
   "bio": [
-    "BSc Computer Technology from Multimedia University of Kenya (2017–2021).",
-    "Currently an ICT Officer at the State Dept. of ICT & Digital Economy, Software Division.",
-    "Previously at Futuristic Ltd (2022–2025) building enterprise web systems.",
-    "Interested in digital government transformation, startup ecosystems & secure architecture."
+    "Senior ICT Officer at the State Department for ICT & Digital Economy, Digital Products & Services, since February 2026. Leads and mentors the software development team.",
+    "ICT Officer in the same department from February 2025: internal systems for ministries and agencies, concept notes, TORs and ICT policy.",
+    "Software Developer at Futuristic Ltd from June 2022 to January 2025, building enterprise and government web systems including KAA IDMS and EFNS.",
+    "BSc Computer Technology, Multimedia University of Kenya (2017 to 2021)."
   ],
   "capabilities": [
-    { "label": "Languages", "value": "Python, PHP, JavaScript, Go (exploring)" },
-    { "label": "Frameworks", "value": "Django, Laravel, CodeIgniter, Bootstrap" },
-    { "label": "Databases", "value": "PostgreSQL, MySQL" },
-    { "label": "Currently Learning", "value": "Mobile dev (Flutter), Advanced frontend, Kubernetes" },
-    { "label": "Also", "value": "Power BI, Git, API Design, secure system architecture" }
+    { "label": "Languages", "value": "Python, PHP, Go, JavaScript, HTML/CSS" },
+    { "label": "Frameworks", "value": "Django, Laravel (Livewire), Gin, CodeIgniter" },
+    { "label": "Data & infra", "value": "PostgreSQL, MySQL, Redis, Celery, Docker, Linux" },
+    { "label": "Architecture", "value": "REST APIs, JWT/RSA256 auth, microservices, multi-tenant SaaS" },
+    { "label": "Policy", "value": "Concept notes, Terms of Reference, ICT policy drafting" }
+  ],
+  "credentials": [
+    { "label": "Degree", "value": "BSc Computer Technology, Multimedia University of Kenya, 2021" },
+    { "label": "Cloud native", "value": "Linux Foundation Kubernetes certifications" },
+    { "label": "Linux", "value": "LFS101: Introduction to Linux (Linux Foundation)" },
+    { "label": "Data", "value": "Udacity Data Analyst Nanodegree" }
   ],
   "timeline": [
-    { "year": "2017", "event": "Enrolled BSc\nComputer Tech.\nMultimedia Uni." },
-    { "year": "2019", "event": "Attaché at KBC\n& KNBS. First\nreal deployments." },
-    { "year": "2021", "event": "DB Attaché at\nBetter SMS.\nGraduated." },
-    { "year": "2022", "event": "Software Dev\nat Futuristic Ltd.\nKAA IDMS, EFNS." },
-    { "year": "2025", "event": "ICT Officer,\nState Dept. ICT.\nDevlink, Summit." }
+    { "year": "2017", "event": "Enrolled, BSc Computer Technology, Multimedia University" },
+    { "year": "2019", "event": "ICT support attaché at KBC & KNBS. First real deployments" },
+    { "year": "2021", "event": "Database attaché at Better SMS. Graduated" },
+    { "year": "2022", "event": "Software Developer, Futuristic Ltd. KAA IDMS, EFNS" },
+    { "year": "2025", "event": "ICT Officer, State Dept. for ICT. Devlink, Summit portal" },
+    { "year": "2026", "event": "Senior ICT Officer. Leads the team on DARS & KNEST e-Board" }
   ],
-  "fieldNotes": "Subject has a rare combination of engineering depth and policy awareness. Builds systems that real people depend on — millions of them. Observed drafting TORs at 9am and debugging production servers at 9pm. Approach with: national-scale problems."
+  "fieldNotes": "Subject combines engineering depth with policy awareness, and now leads the team that ships. Builds systems that real people depend on. Observed drafting TORs at 9am and debugging production servers at 9pm.",
+  "engagements": {
+    "lede": "Where I can help, inside government and alongside it.",
+    "areas": [
+      {
+        "title": "Government digital platforms",
+        "body": "Requirements to production for ministries, departments and agencies: analysis, architecture, build, deployment and handover.",
+        "deliverables": "System design · secure build · deployment · manuals and training"
+      },
+      {
+        "title": "Secure backend and API architecture",
+        "body": "Authentication and authorisation services, two-factor sign-in, role-based access, REST APIs, microservices and multi-tenant SaaS.",
+        "deliverables": "Python/Django · PHP/Laravel · Go/Gin · PostgreSQL · Redis · Docker"
+      },
+      {
+        "title": "ICT policy and procurement documents",
+        "body": "Concept notes, Terms of Reference, technical specifications and policy drafts aligned with national digital transformation goals.",
+        "deliverables": "Concept notes · TORs · specifications · policy drafts"
+      },
+      {
+        "title": "Mentorship and the startup ecosystem",
+        "body": "Technical mentorship for junior developers and founders, plus talks, panels and knowledge sharing with technology stakeholders.",
+        "deliverables": "Mentorship · talks and panels · code reviews"
+      }
+    ],
+    "process": [
+      { "step": "Brief", "body": "Who uses it, what done looks like, and the constraints." },
+      { "step": "Scope", "body": "A written scope or TOR, with the architecture and risks." },
+      { "step": "Build", "body": "Short cycles with working demos, security reviewed as we go." },
+      { "step": "Handover", "body": "Deployment, documentation, user manuals and training." }
+    ],
+    "openTo": ["Inter-agency collaboration", "Speaking and panels", "Mentorship", "Technical advisory"]
+  },
+  "offTheRecord": {
+    "headline": "The person behind the file",
+    "deck": "Policy by morning, production by night, and the startup scene in between.",
+    "story": [
+      "Sylvester works at the point where government policy becomes software. He spends mornings in concept notes and Terms of Reference, and evenings making sure the systems those documents promised actually stay up.",
+      "Outside the codebase he mentors junior developers and spends time with founders and technology stakeholders in Kenya's startup ecosystem. He is learning TypeScript and React next, and keeps a running interest in cloud computing and cybersecurity."
+    ],
+    "quote": "Drafting TORs at 9am. Debugging production at 9pm.",
+    "log": [
+      { "time": "09:00", "entry": "Drafting concept notes and Terms of Reference." },
+      { "time": "Daytime", "entry": "Leading the team: reviews, architecture calls, mentoring." },
+      { "time": "Evenings", "entry": "Founders, meet-ups and the startup ecosystem." },
+      { "time": "21:00", "entry": "Debugging production servers." }
+    ],
+    "facts": [
+      { "label": "Base of operations", "value": "Nairobi, Kenya" },
+      { "label": "Alma mater", "value": "Multimedia University of Kenya" },
+      { "label": "On the desk", "value": "TypeScript and React docs" },
+      { "label": "Can't resist", "value": "[[a well-designed API]]" }
+    ],
+    "interests": ["Digital government", "Startup ecosystems", "Emerging tech", "Cloud computing", "Cybersecurity", "Public-sector innovation"]
+  }
 }

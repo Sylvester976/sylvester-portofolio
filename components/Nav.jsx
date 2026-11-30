@@ -1,103 +1,85 @@
 import { useEffect, useState } from 'react';
 import profile from '../data/profile.json';
+import Monogram from './Monogram';
+import styles from './Nav.module.css';
 
-const links = [
-  { label: 'Dossier',    id: 's-hero' },
-  { label: 'Evidence',   id: 's-about' },
-  { label: 'Case Files', id: 's-projects' },
-  { label: 'Inventory',  id: 's-skills' },
-  { label: 'Dispatch',   id: 's-contact' },
+export const SECTIONS = [
+  { label: 'Dossier', id: 's-hero' },
+  { label: 'Evidence', id: 's-about' },
+  { label: 'Case files', id: 's-projects' },
+  { label: 'Inventory', id: 's-skills' },
+  { label: 'Engagements', id: 's-business' },
+  { label: 'Off the record', id: 's-life' },
+  { label: 'Dispatch', id: 's-contact' },
 ];
 
 export default function Nav() {
   const [active, setActive] = useState('s-hero');
   const [menuOpen, setMenuOpen] = useState(false);
 
-  function goto(id) {
-    if (typeof window === 'undefined') return;
-    const el = document.getElementById(id);
-    if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
-    setActive(id);
-    setMenuOpen(false);
-  }
-
+  // The active link follows whichever section crosses the middle of the viewport, which
+  // also works for sections taller than the screen.
   useEffect(() => {
-    if (typeof window === 'undefined') return;
-    const obs = new IntersectionObserver(entries => {
-      entries.forEach(e => { if (e.isIntersecting) setActive(e.target.id); });
-    }, { threshold: 0.4 });
-    links.forEach(({ id }) => {
+    const obs = new IntersectionObserver(
+      (entries) => entries.forEach((e) => e.isIntersecting && setActive(e.target.id)),
+      { rootMargin: '-45% 0px -50% 0px' },
+    );
+    SECTIONS.forEach(({ id }) => {
       const el = document.getElementById(id);
       if (el) obs.observe(el);
     });
     return () => obs.disconnect();
   }, []);
 
+  useEffect(() => {
+    if (!menuOpen) return undefined;
+    const onKey = (e) => e.key === 'Escape' && setMenuOpen(false);
+    window.addEventListener('keydown', onKey);
+    return () => window.removeEventListener('keydown', onKey);
+  }, [menuOpen]);
+
+  const links = SECTIONS.map(({ label, id }) => (
+    <li key={id}>
+      <a
+        href={`#${id}`}
+        className={styles.link}
+        aria-current={active === id ? 'location' : undefined}
+        onClick={() => setMenuOpen(false)}
+      >
+        {label}
+      </a>
+    </li>
+  ));
+
   return (
-    <>
-      <nav style={{
-        position: 'fixed', top: 0, left: 0, right: 0, zIndex: 200,
-        height: '56px', background: '#1a1612',
-        display: 'flex', alignItems: 'center', justifyContent: 'space-between',
-        padding: '0 1.5rem', borderBottom: '3px solid #c0392b',
-      }}>
-        {/* logo */}
-        <div style={{ fontFamily:"'Courier Prime',monospace", fontSize:'11px', color:'#f5f0e8', letterSpacing:'.14em', opacity:.8 }}>
-          ICT &amp; DIGITAL ECONOMY
-        </div>
+    <header className={`${styles.bar} on-ink`}>
+      <a href="#s-hero" className={styles.brand} aria-label={`${profile.name}, back to top`}>
+        <Monogram size={30} />
+        <span className={styles.brandText}>
+          <span className={styles.brandName}>{profile.name}</span>
+          <span className={styles.brandRole}>{profile.title}</span>
+        </span>
+      </a>
 
-        {/* desktop links */}
-        <div style={{ display:'flex', gap:'1.5rem', '@media(max-width:640px)':{display:'none'} }} className="desktop-nav">
-          {links.map(({ label, id }) => (
-            <button key={id} onClick={() => goto(id)} style={{
-              fontFamily:"'Courier Prime',monospace", fontSize:'11px',
-              color: active === id ? '#f5f0e8' : 'rgba(245,240,232,.4)',
-              cursor:'pointer', letterSpacing:'.1em', textTransform:'uppercase',
-              border:'none', background:'none', transition:'color .2s', padding:0,
-            }}>{label}</button>
-          ))}
-        </div>
-
-        {/* hamburger */}
-        <button
-          onClick={() => setMenuOpen(o => !o)}
-          className="hamburger"
-          style={{ display:'none', flexDirection:'column', gap:'5px', background:'none', border:'none', cursor:'pointer', padding:'4px' }}
-        >
-          {[0,1,2].map(i => (
-            <div key={i} style={{ width:'22px', height:'2px', background: menuOpen && i===1 ? 'transparent' : '#f5f0e8', transition:'all .2s',
-              transform: menuOpen ? (i===0 ? 'rotate(45deg) translate(5px,5px)' : i===2 ? 'rotate(-45deg) translate(5px,-5px)' : 'none') : 'none'
-            }} />
-          ))}
-        </button>
+      <nav aria-label="Sections" className={styles.desktop}>
+        <ul>{links}</ul>
       </nav>
 
-      {/* mobile menu */}
-      {menuOpen && (
-        <div style={{
-          position:'fixed', top:'56px', left:0, right:0, zIndex:199,
-          background:'#1a1612', borderBottom:'2px solid #c0392b',
-          padding:'1rem 1.5rem', display:'flex', flexDirection:'column', gap:'0',
-        }}>
-          {links.map(({ label, id }) => (
-            <button key={id} onClick={() => goto(id)} style={{
-              fontFamily:"'Courier Prime',monospace", fontSize:'12px',
-              color: active === id ? '#c0392b' : 'rgba(245,240,232,.6)',
-              cursor:'pointer', letterSpacing:'.12em', textTransform:'uppercase',
-              border:'none', background:'none', padding:'.75rem 0',
-              borderBottom:'1px solid rgba(255,255,255,.05)',
-              textAlign:'left', width:'100%',
-            }}>{label}</button>
-          ))}
-        </div>
-      )}
+      <button
+        type="button"
+        className={styles.burger}
+        aria-expanded={menuOpen}
+        aria-controls="mobile-menu"
+        aria-label={menuOpen ? 'Close menu' : 'Open menu'}
+        onClick={() => setMenuOpen((o) => !o)}
+        data-open={menuOpen ? '' : undefined}
+      >
+        <span /><span /><span />
+      </button>
 
-      <style>{`
-        @media (max-width: 640px) {
-          .desktop-nav { display: none !important; }
-          .hamburger { display: flex !important; }
-        }
-      `}</style>
-    </>
+      <nav id="mobile-menu" aria-label="Sections" className={styles.mobile} hidden={!menuOpen}>
+        <ul>{links}</ul>
+      </nav>
+    </header>
   );
 }

@@ -1,0 +1,113 @@
+/* Business register: the case file's ink, with brass instead of red as the accent,
+   and the editorial serif for headings (UI_DESIGN_CORE.md §3, "Two registers"). */
+
+.lede {
+  max-width: 22em; margin: -1rem 0 3rem;
+  font-family: var(--font-serif), Georgia, serif; font-style: italic; font-weight: 400;
+  font-size: clamp(24px, 3.4vw, 36px); line-height: 1.25; color: var(--on-ink);
+  text-wrap: balance;
+}
+
+.layout { display: grid; gap: 3rem; }
+@media (min-width: 960px) {
+  .layout { grid-template-columns: minmax(0, 1.6fr) minmax(300px, 1fr); align-items: start; gap: 4rem; }
+  .side { position: sticky; top: calc(var(--nav-h) + 1.5rem); }
+}
+
+/* ---------- ledger ---------- */
+.ledger { list-style: none; border-top: 1px solid rgba(245, 240, 232, .16); }
+.row {
+  display: grid; grid-template-columns: 3.25rem 1fr; gap: 1rem;
+  padding: 1.6rem 0;
+  border-bottom: 1px solid rgba(245, 240, 232, .16);
+}
+.num {
+  font-family: var(--font-serif), Georgia, serif; font-size: 30px; line-height: 1;
+  font-variation-settings: 'opsz' 72;
+  color: var(--brass);
+}
+.title {
+  font-family: var(--font-serif), Georgia, serif; font-weight: 500;
+  font-size: clamp(21px, 2.4vw, 26px); line-height: 1.2; color: var(--on-ink);
+}
+.body { margin-top: .5rem; max-width: 40em; font-size: 15px; line-height: 1.65; color: var(--on-ink-2); }
+.deliverables {
+  margin-top: .75rem;
+  font-family: var(--font-mono), monospace; font-size: 12px; letter-spacing: .06em; color: var(--brass);
+}
+
+/* ---------- calling card ---------- */
+.card {
+  position: relative;
+  background: var(--paper); color: var(--text);
+  padding: 1.5rem 1.5rem 1.35rem;
+  border-top: 4px solid var(--brass);
+  box-shadow: 0 30px 70px rgba(0, 0, 0, .5);
+  transform: rotate(1deg);
+}
+.cardTop { display: flex; align-items: flex-start; justify-content: space-between; margin-bottom: 1.1rem; }
+.cardRef {
+  font-family: var(--font-mono), monospace; font-size: 11px; letter-spacing: .12em;
+  text-transform: uppercase; color: var(--muted);
+}
+.cardName {
+  font-family: var(--font-serif), Georgia, serif; font-weight: 500; font-size: 24px; line-height: 1.15;
+}
+.cardTitle {
+  margin-top: .25rem;
+  font-family: var(--font-mono), monospace; font-size: 12px; font-weight: 700;
+  letter-spacing: .14em; text-transform: uppercase; color: var(--brass-text);
+}
+.cardUnit { margin-top: .6rem; font-size: 13px; line-height: 1.5; color: var(--text-2); }
+.cardLinks {
+  list-style: none; margin-top: 1rem; padding-top: .85rem;
+  border-top: 1px solid var(--rule);
+  display: grid; gap: .15rem;
+}
+.cardLinks a {
+  display: inline-flex; align-items: center; min-height: 32px;
+  font-family: var(--font-mono), monospace; font-size: 13px; color: var(--text);
+  text-decoration-color: var(--rule); text-underline-offset: 3px;
+}
+.cardLinks a:hover { text-decoration-color: var(--brass-text); color: var(--brass-text); }
+@media (pointer: coarse) { .cardLinks a { min-height: 44px; } }
+
+.openTo { margin-top: 2rem; }
+.openLabel {
+  font-family: var(--font-mono), monospace; font-size: 11px; letter-spacing: .16em;
+  text-transform: uppercase; color: var(--on-ink-muted); margin-bottom: .6rem;
+}
+.openTo ul { list-style: none; display: flex; flex-wrap: wrap; gap: .5rem; }
+.openTo li {
+  font-family: var(--font-mono), monospace; font-size: 12px; letter-spacing: .06em;
+  color: var(--brass); border: 1px solid rgba(201, 166, 107, .5); padding: 4px 10px;
+}
+
+.ctas { display: flex; flex-wrap: wrap; gap: .75rem; margin-top: 1.75rem; }
+
+/* ---------- process ---------- */
+.process { margin-top: 4rem; }
+.processTitle {
+  font-family: var(--font-mono), monospace; font-size: 12px; font-weight: 700;
+  letter-spacing: .16em; text-transform: uppercase; color: var(--on-ink-muted); margin-bottom: 1rem;
+}
+.steps {
+  list-style: none;
+  display: grid; grid-template-columns: 1fr;
+  border-top: 2px solid var(--brass);
+}
+@media (min-width: 520px) { .steps { grid-template-columns: repeat(2, 1fr); } }
+@media (min-width: 960px) { .steps { grid-template-columns: repeat(4, 1fr); } }
+.steps li {
+  display: grid; gap: .3rem; align-content: start;
+  padding: 1rem 1.25rem 0 0;
+}
+.stepNum { font-family: var(--font-mono), monospace; font-size: 12px; color: var(--brass); }
+.stepName { font-family: var(--font-serif), Georgia, serif; font-size: 22px; color: var(--on-ink); }
+.stepBody { font-size: 14px; line-height: 1.55; color: var(--on-ink-2); }
+
+@media (max-width: 520px) {
+  .card { transform: none; }
+  .row { grid-template-columns: 2.5rem 1fr; }
+  .num { font-size: 24px; }
+}

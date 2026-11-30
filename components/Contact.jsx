@@ -1,120 +1,177 @@
-import { useState } from 'react';
+import { useEffect, useId, useRef, useState } from 'react';
 import profile from '../data/profile.json';
+import { CONTACT_ENDPOINT } from '../lib/site';
+import SectionHead from './SectionHead';
+import styles from './Contact.module.css';
+
+const TOPICS = ['Collaboration', 'Speaking or panel', 'Mentorship', 'Recruitment', 'Something else'];
+const EMPTY = { name: '', email: '', topic: TOPICS[0], subject: '', message: '' };
+const LIMITS = { name: 100, email: 254, subject: 150, message: 5000 };
+
+function validate(form) {
+  const errors = {};
+  if (!form.name.trim()) errors.name = 'Enter your name.';
+  if (!form.email.trim()) errors.email = 'Enter your email address so I can reply.';
+  else if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(form.email.trim())) errors.email = 'Enter an email address like name@example.com.';
+  if (!form.subject.trim()) errors.subject = 'Add a short subject.';
+  if (form.message.trim().length < 10) errors.message = 'Write a message of at least 10 characters.';
+  return errors;
+}
 
 export default function Contact() {
-  const [form, setForm] = useState({ name: '', email: '', subject: '', message: '' });
-  const [sent, setSent] = useState(false);
-  const [sending, setSending] = useState(false);
+  const uid = useId();
+  const [form, setForm] = useState(EMPTY);
+  const [errors, setErrors] = useState({});
+  const [status, setStatus] = useState('idle'); // idle | sending | sent | failed
+  const formRef = useRef(null);
+  const sentRef = useRef(null);
 
-  function handleChange(e) {
-    setForm(prev => ({ ...prev, [e.target.name]: e.target.value }));
-  }
+  // The form is replaced by the confirmation, so move focus there (UX.md UX-21).
+  useEffect(() => {
+    if (status === 'sent') sentRef.current?.focus();
+  }, [status]);
+
+  const field = (name) => ({
+    id: `${uid}-${name}`,
+    name,
+    value: form[name],
+    maxLength: LIMITS[name],
+    onChange: (e) => setForm((prev) => ({ ...prev, [name]: e.target.value })),
+    'aria-invalid': errors[name] ? true : undefined,
+    'aria-describedby': errors[name] ? `${uid}-${name}-err` : undefined,
+  });
 
   async function handleSubmit(e) {
     e.preventDefault();
-    setSending(true);
+    if (status === 'sending') return;
+    const found = validate(form);
+    setErrors(found);
+    if (Object.keys(found).length) {
+      formRef.current?.querySelector(`[name="${Object.keys(found)[0]}"]`)?.focus();
+      return;
+    }
+    // Honeypot: real people never see or fill this field.
+    if (new FormData(e.currentTarget).get('_gotcha')) return;
+
+    setStatus('sending');
     try {
-      const res = await fetch('https://formspree.io/f/meerrvwe', {
+      const res = await fetch(CONTACT_ENDPOINT, {
         method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify(form),
+        headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+        body: JSON.stringify({
+          name: form.name.trim(),
+          email: form.email.trim(),
+          topic: form.topic,
+          subject: form.subject.trim(),
+          message: form.message.trim(),
+          _subject: `[Portfolio · ${form.topic}] ${form.subject.trim()}`,
+        }),
       });
-      if (res.ok) {
-        setSent(true);
-        setForm({ name: '', email: '', subject: '', message: '' });
-      } else {
-        alert('Transmission failed. Please try again.');
-      }
+      if (!res.ok) throw new Error(`HTTP ${res.status}`);
+      setStatus('sent');
+      setForm(EMPTY);
     } catch {
-      alert('Transmission failed. Please check your connection.');
-    } finally {
-      setSending(false);
+      setStatus('failed');
     }
   }
 
-  const lb = { fontFamily:"'Courier Prime',monospace", fontSize:'9px', color:'#9a8f7f', letterSpacing:'.18em', textTransform:'uppercase', marginBottom:'.4rem', display:'flex', alignItems:'center', gap:'.5rem' };
-  const inp = { width:'100%', background:'transparent', border:'none', borderBottom:'1px solid #c8b89a', padding:'.55rem 0', fontFamily:"'Courier Prime',monospace", fontSize:'14px', color:'#1a1612', outline:'none', letterSpacing:'.04em' };
+  const err = (name) =>
+    errors[name] && (
+      <p id={`${uid}-${name}-err`} className={styles.error}>{errors[name]}</p>
+    );
 
   return (
-    <section id="s-contact" style={{ padding:'5rem 1.25rem', background:'#f5f0e8', borderTop:'4px solid #1a1612' }}>
-      <div style={{ maxWidth:'1000px', margin:'0 auto 2.5rem' }}>
-        <div style={{ display:'flex', alignItems:'flex-start', gap:'1rem' }}>
-          <div style={{ fontFamily:"'Courier Prime',monospace", fontSize:'11px', color:'#9a8f7f', letterSpacing:'.18em', paddingTop:'4px', flexShrink:0 }}>05 —</div>
-          <div>
-            <div style={{ fontFamily:"'Special Elite',serif", fontSize:'clamp(24px,5vw,42px)', color:'#1a1612', lineHeight:1 }}>Dispatch</div>
-            <div style={{ fontFamily:"'Courier Prime',monospace", fontSize:'11px', color:'#9a8f7f', letterSpacing:'.12em', marginTop:'.4rem' }}>SEND A TRANSMISSION</div>
-          </div>
-        </div>
+    <section id="s-contact" className="section section--manila" aria-labelledby="s-contact-title">
+      <div className="container container--narrow">
+        <SectionHead num="07" id="s-contact-title" title="Dispatch" sub="Send a transmission" />
       </div>
 
-      <div style={{ maxWidth:'660px', margin:'0 auto' }}>
-        <div style={{ background:'#f5f0e8', border:'1px solid #c8b89a', boxShadow:'4px 8px 30px rgba(30,20,5,.18)', transform:'rotate(-0.2deg)' }}>
-
-          <div style={{ background:'#1a1612', padding:'1rem 1.5rem', display:'flex', alignItems:'center', justifyContent:'space-between', flexWrap:'wrap', gap:'.5rem' }}>
-            <div style={{ fontFamily:"'Courier Prime',monospace", fontSize:'11px', color:'#f5f0e8', letterSpacing:'.16em' }}>INCOMING TRANSMISSION FORM</div>
-            <div style={{ fontFamily:"'Courier Prime',monospace", fontSize:'9px', color:'#c0392b', border:'1px solid #c0392b', padding:'2px 8px', letterSpacing:'.14em' }}>PRIORITY: OPEN</div>
+      <div className={styles.wrap}>
+        <div className={styles.sheet}>
+          <div className={styles.sheetHead}>
+            <p>Incoming transmission form</p>
+            <span>Priority: open</span>
           </div>
 
-          {sent ? (
-            <div style={{ padding:'3rem 1.75rem', textAlign:'center' }}>
-              <div style={{ fontFamily:"'Special Elite',serif", fontSize:'26px', color:'#1a1612', marginBottom:'1rem' }}>Transmission Received</div>
-              <div style={{ fontFamily:"'Courier Prime',monospace", fontSize:'12px', color:'#9a8f7f', letterSpacing:'.1em', lineHeight:1.75 }}>MESSAGE LOGGED · OPERATIVE WILL RESPOND SHORTLY</div>
-              <button onClick={() => setSent(false)} style={{ marginTop:'2rem', fontFamily:"'Courier Prime',monospace", fontSize:'11px', letterSpacing:'.18em', padding:'10px 24px', background:'#1a1612', color:'#f5f0e8', border:'none', cursor:'pointer', textTransform:'uppercase' }}>
-                Send Another
+          {status === 'sent' ? (
+            <div className={styles.sent} role="status">
+              <p className={styles.sentTitle} ref={sentRef} tabIndex={-1}>Transmission received</p>
+              <p className={styles.sentBody}>Message logged. I will reply by email.</p>
+              <button type="button" className="btn btn--ink" onClick={() => setStatus('idle')}>
+                Send another
               </button>
             </div>
           ) : (
-            <form onSubmit={handleSubmit}>
-              <div style={{ padding:'1.5rem' }}>
-                {/* name + email — stacks on small screens */}
-                <div style={{ display:'grid', gridTemplateColumns:'repeat(auto-fit, minmax(200px, 1fr))', gap:'1.25rem', marginBottom:'1.25rem' }}>
-                  <div>
-                    <div style={lb}>Your Name <span style={{ flex:1, height:'1px', background:'#c8b89a' }} /></div>
-                    <input name="name" value={form.name} onChange={handleChange} placeholder="Full name" required style={inp} />
+            <form ref={formRef} onSubmit={handleSubmit} noValidate>
+              <div className={styles.fields}>
+                <div className={styles.row}>
+                  <div className={styles.field}>
+                    <label htmlFor={`${uid}-name`}>Your name</label>
+                    <input {...field('name')} autoComplete="name" />
+                    {err('name')}
                   </div>
-                  <div>
-                    <div style={lb}>Email <span style={{ flex:1, height:'1px', background:'#c8b89a' }} /></div>
-                    <input name="email" type="email" value={form.email} onChange={handleChange} placeholder="your@email.com" required style={inp} />
+                  <div className={styles.field}>
+                    <label htmlFor={`${uid}-email`}>Email</label>
+                    <input {...field('email')} type="email" autoComplete="email" inputMode="email" spellCheck={false} />
+                    {err('email')}
                   </div>
                 </div>
-                <div style={{ marginBottom:'1.25rem' }}>
-                  <div style={lb}>Subject <span style={{ flex:1, height:'1px', background:'#c8b89a' }} /></div>
-                  <input name="subject" value={form.subject} onChange={handleChange} placeholder="Nature of contact..." required style={inp} />
+
+                <fieldset className={styles.topics}>
+                  <legend>Nature of contact</legend>
+                  <div>
+                    {TOPICS.map((t) => (
+                      <label key={t} className={styles.chip}>
+                        <input
+                          type="radio"
+                          name="topic"
+                          value={t}
+                          checked={form.topic === t}
+                          onChange={() => setForm((prev) => ({ ...prev, topic: t }))}
+                        />
+                        <span>{t}</span>
+                      </label>
+                    ))}
+                  </div>
+                </fieldset>
+
+                <div className={styles.field}>
+                  <label htmlFor={`${uid}-subject`}>Subject</label>
+                  <input {...field('subject')} />
+                  {err('subject')}
                 </div>
-                <div>
-                  <div style={lb}>Message Body <span style={{ flex:1, height:'1px', background:'#c8b89a' }} /></div>
-                  <textarea name="message" value={form.message} onChange={handleChange} placeholder="Transmission content..." required rows={5}
-                    style={{ ...inp, border:'1px solid #c8b89a', padding:'.55rem .75rem', marginTop:'.25rem', resize:'vertical', borderBottom:'1px solid #c8b89a' }}
-                  />
+
+                <div className={styles.field}>
+                  <label htmlFor={`${uid}-message`}>Message</label>
+                  <textarea {...field('message')} rows={6} />
+                  {err('message')}
+                </div>
+
+                <div className={styles.honeypot} aria-hidden="true">
+                  <label htmlFor={`${uid}-gotcha`}>Leave this empty</label>
+                  <input id={`${uid}-gotcha`} name="_gotcha" tabIndex={-1} autoComplete="off" />
                 </div>
               </div>
 
-              <div style={{ borderTop:'1px dashed #c8b89a', padding:'1rem 1.5rem', display:'flex', alignItems:'center', justifyContent:'space-between', flexWrap:'wrap', gap:'.75rem' }}>
-                <button type="submit" disabled={sending}
-                  style={{ fontFamily:"'Courier Prime',monospace", fontSize:'11px', letterSpacing:'.18em', padding:'10px 22px', background: sending ? '#4a4035' : '#1a1612', color:'#f5f0e8', border:'none', cursor: sending ? 'not-allowed' : 'pointer', textTransform:'uppercase', transition:'background .2s' }}
-                  onMouseEnter={e => { if (!sending) e.target.style.background='#2a2018'; }}
-                  onMouseLeave={e => { if (!sending) e.target.style.background='#1a1612'; }}
-                >{sending ? 'TRANSMITTING...' : 'Transmit Message'}</button>
-                <div style={{ fontFamily:"'Courier Prime',monospace", fontSize:'9px', color:'#9a8f7f', letterSpacing:'.12em' }}>REF: MDD/TRANS/2025</div>
+              <div className={styles.sheetFoot}>
+                <button type="submit" className="btn btn--ink" disabled={status === 'sending'}>
+                  {status === 'sending' ? 'Transmitting…' : 'Transmit message'}
+                </button>
+                <p className={styles.note} role="status" aria-live="polite">
+                  {status === 'failed'
+                    ? 'Transmission failed. Your message is still here: check your connection and try again.'
+                    : 'Delivered to my inbox through Formspree. No newsletter, no tracking.'}
+                </p>
               </div>
             </form>
           )}
         </div>
 
-        {/* socials */}
-        <div style={{ display:'flex', gap:'1.5rem', marginTop:'2rem', justifyContent:'center', flexWrap:'wrap' }}>
-          {[
-            { label:'GITHUB',   href: profile.github },
-            { label:'LINKEDIN', href: profile.linkedin },
-            { label:'EMAIL',    href:`mailto:${profile.email}` },
-          ].map(({ label, href }) => (
-            <a key={label} href={href} target="_blank" rel="noreferrer"
-              style={{ fontFamily:"'Courier Prime',monospace", fontSize:'11px', color:'#9a8f7f', textDecoration:'none', letterSpacing:'.1em', transition:'color .2s' }}
-              onMouseEnter={e => e.target.style.color='#1a1612'}
-              onMouseLeave={e => e.target.style.color='#9a8f7f'}
-            >{label}</a>
-          ))}
-        </div>
+        <ul className={styles.socials}>
+          <li><a href={profile.linkedin} target="_blank" rel="noopener noreferrer">LinkedIn<span className="sr-only"> (opens in a new tab)</span></a></li>
+          <li><a href={profile.github} target="_blank" rel="noopener noreferrer">GitHub<span className="sr-only"> (opens in a new tab)</span></a></li>
+          <li><a href={`mailto:${profile.email}`}>Email</a></li>
+        </ul>
       </div>
     </section>
   );

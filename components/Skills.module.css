@@ -1,0 +1,51 @@
+.groups { display: grid; gap: 2.25rem; }
+
+.groupHead {
+  display: flex; align-items: baseline; flex-wrap: wrap; gap: .35rem 1rem;
+  border-bottom: 1px solid var(--rule); padding-bottom: .5rem; margin-bottom: 1.1rem;
+}
+.groupHead h3 {
+  font-family: var(--font-mono), monospace; font-size: 13px; font-weight: 700;
+  letter-spacing: .16em; text-transform: uppercase; color: var(--text);
+}
+.groupHead p {
+  font-family: var(--font-mono), monospace; font-size: 12px; letter-spacing: .06em; color: var(--muted);
+}
+
+.tags { list-style: none; display: flex; flex-wrap: wrap; gap: 1rem .9rem; }
+
+/* luggage tag */
+.tag { display: flex; align-items: stretch; transform: rotate(var(--rot, 0deg)); transition: transform .2s var(--ease-out); }
+.tag:hover { transform: rotate(0deg) translateY(-2px); }
+
+.eyelet {
+  position: relative; width: 26px; flex-shrink: 0;
+  display: flex; align-items: center; justify-content: center;
+  background: var(--paper);
+  border: 1px solid var(--rule); border-right: none;
+  clip-path: polygon(40% 0, 100% 0, 100% 100%, 40% 100%, 0 75%, 0 25%);
+}
+.eyelet::after {
+  content: ""; width: 9px; height: 9px; border-radius: 50%;
+  background: var(--manila); border: 1.5px solid var(--clip);
+}
+.label {
+  display: flex; flex-direction: column; gap: 1px;
+  min-width: 112px; padding: .5rem .85rem;
+  background: var(--paper); border: 1px solid var(--rule);
+}
+.kind, .level {
+  font-family: var(--font-mono), monospace; font-size: 11px; letter-spacing: .1em;
+  text-transform: uppercase; color: var(--muted);
+}
+.skill { font-family: var(--font-typewriter), serif; font-size: 16px; color: var(--text); }
+
+/* in training: dashed edges and red ink, as well as the group heading */
+.tags[data-learning] .label { border-style: dashed; background: #f0ece2; }
+.tags[data-learning] .kind,
+.tags[data-learning] .level { color: var(--red-text); }
+
+@media (max-width: 420px) {
+  .tag { transform: none; }
+  .label { min-width: 0; }
+}

@@ -1,18 +1,61 @@
 [
-  { "label": "Language",      "skill": "Python",       "level": "PROFICIENT — PRIMARY",  "rot": "-1.2deg" },
-  { "label": "Framework",     "skill": "Django",        "level": "PROFICIENT — PRIMARY",  "rot": "1.5deg"  },
-  { "label": "Language",      "skill": "PHP",           "level": "PROFICIENT",            "rot": "-2deg"   },
-  { "label": "Framework",     "skill": "CodeIgniter",   "level": "PROFICIENT",            "rot": "1deg"    },
-  { "label": "Framework",     "skill": "Laravel",       "level": "PROFICIENT",            "rot": "-1.5deg" },
-  { "label": "Language",      "skill": "JavaScript",    "level": "PROFICIENT",            "rot": "2deg"    },
-  { "label": "Database",      "skill": "PostgreSQL",    "level": "ADVANCED",              "rot": "2.2deg"  },
-  { "label": "Database",      "skill": "MySQL",         "level": "ADVANCED",              "rot": "-1.8deg" },
-  { "label": "Frontend",      "skill": "Bootstrap",     "level": "PROFICIENT",            "rot": "1.8deg"  },
-  { "label": "Tool",          "skill": "Power BI",      "level": "WORKING",               "rot": "-2.5deg" },
-  { "label": "Concept",       "skill": "API Design",    "level": "PROFICIENT",            "rot": "1.2deg"  },
-  { "label": "Tool",          "skill": "Git",           "level": "PROFICIENT",            "rot": "-1deg"   },
-  { "label": "Learning",      "skill": "Flutter",       "level": "LEARNING — MOBILE DEV", "rot": "2.3deg"  },
-  { "label": "Learning",      "skill": "TypeScript",    "level": "LEARNING",              "rot": "-1.6deg" },
-  { "label": "Learning",      "skill": "Kubernetes",    "level": "LEARNING — DEVOPS",     "rot": "1.4deg"  },
-  { "label": "Language",      "skill": "Go",            "level": "EXPLORING",             "rot": "-2.2deg" }
+  {
+    "group": "Primary arms",
+    "note": "Languages and frameworks in daily use",
+    "items": [
+      { "label": "Language", "skill": "Python", "level": "Proficient · primary", "rot": "-1.2deg" },
+      { "label": "Framework", "skill": "Django + DRF", "level": "Proficient · primary", "rot": "1.5deg" },
+      { "label": "Language", "skill": "PHP", "level": "Proficient", "rot": "-2deg" },
+      { "label": "Framework", "skill": "Laravel + Livewire", "level": "Proficient", "rot": "1deg" },
+      { "label": "Language", "skill": "Go", "level": "Proficient", "rot": "-1.5deg" },
+      { "label": "Framework", "skill": "Gin", "level": "Proficient", "rot": "2deg" },
+      { "label": "Framework", "skill": "CodeIgniter", "level": "Proficient", "rot": "-1deg" },
+      { "label": "Language", "skill": "JavaScript", "level": "Proficient", "rot": "1.2deg" }
+    ]
+  },
+  {
+    "group": "Data & infrastructure",
+    "note": "Where the systems live",
+    "items": [
+      { "label": "Database", "skill": "PostgreSQL", "level": "Advanced", "rot": "2.2deg" },
+      { "label": "Database", "skill": "MySQL", "level": "Advanced", "rot": "-1.8deg" },
+      { "label": "Cache", "skill": "Redis", "level": "Working", "rot": "1.4deg" },
+      { "label": "Queue", "skill": "Celery", "level": "Working", "rot": "-1.2deg" },
+      { "label": "Infra", "skill": "Docker", "level": "Proficient", "rot": "1.8deg" },
+      { "label": "Infra", "skill": "Linux", "level": "Proficient · LFS101", "rot": "-2.2deg" },
+      { "label": "Infra", "skill": "Kubernetes", "level": "LF certification", "rot": "1deg" },
+      { "label": "Tool", "skill": "Git & GitHub", "level": "Proficient", "rot": "-1deg" }
+    ]
+  },
+  {
+    "group": "Architecture & security",
+    "note": "How the systems are put together",
+    "items": [
+      { "label": "Concept", "skill": "REST API design", "level": "Proficient", "rot": "1.2deg" },
+      { "label": "Security", "skill": "JWT / RSA256 auth", "level": "Proficient", "rot": "-1.6deg" },
+      { "label": "Security", "skill": "2FA and RBAC", "level": "Proficient", "rot": "2deg" },
+      { "label": "Concept", "skill": "Microservices", "level": "Working", "rot": "-1.4deg" },
+      { "label": "Concept", "skill": "Multi-tenant SaaS", "level": "Working", "rot": "1.6deg" }
+    ]
+  },
+  {
+    "group": "Policy & delivery",
+    "note": "The documents that come before the code",
+    "items": [
+      { "label": "Policy", "skill": "TORs & concept notes", "level": "Proficient", "rot": "-1.3deg" },
+      { "label": "Delivery", "skill": "Technical documentation", "level": "Proficient", "rot": "1.7deg" },
+      { "label": "Delivery", "skill": "Team leadership", "level": "Leads a dev team", "rot": "-2deg" },
+      { "label": "Tool", "skill": "Power BI", "level": "Working · Udacity DAND", "rot": "2.5deg" }
+    ]
+  },
+  {
+    "group": "In training",
+    "note": "Currently learning",
+    "learning": true,
+    "items": [
+      { "label": "Learning", "skill": "TypeScript", "level": "Learning", "rot": "-1.6deg" },
+      { "label": "Learning", "skill": "React", "level": "Learning · next up", "rot": "1.4deg" },
+      { "label": "Learning", "skill": "Flutter", "level": "Learning · mobile", "rot": "2.3deg" }
+    ]
+  }
 ]

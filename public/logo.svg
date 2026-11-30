@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-labelledby="t">
+  <title id="t">Sylvester Otieno monogram</title>
+  <rect width="64" height="64" rx="14" fill="#1a1612"/>
+  <g fill="none" stroke="#f5f0e8" stroke-width="6" stroke-linecap="butt">
+    <path d="M26.6 19.3C25 16.7 22.3 15.5 19.2 15.5C14.6 15.5 11.6 18.1 11.6 21.6C11.6 25.2 14.6 26.4 19 27.5C23.6 28.6 26.6 30.1 26.6 33.7C26.6 37.3 23.4 39.5 19 39.5C15.6 39.5 12.6 38.1 11 35.5"/>
+    <ellipse cx="44" cy="27.5" rx="9" ry="12"/>
+  </g>
+  <rect x="8" y="47.5" width="48" height="4.5" fill="#c0392b"/>
+</svg>

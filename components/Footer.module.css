@@ -1,0 +1,19 @@
+.footer { background: var(--ink); border-top: 3px solid var(--red); color: var(--on-ink); }
+.inner {
+  display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 1rem 2rem;
+  padding-top: 1.75rem; padding-bottom: 1.75rem;
+}
+.id { display: flex; align-items: center; gap: .85rem; }
+.id p { display: flex; flex-direction: column; line-height: 1.3; }
+.name { font-family: var(--font-serif), Georgia, serif; font-size: 16px; }
+.meta, .file {
+  font-family: var(--font-mono), monospace; font-size: 11px; letter-spacing: .12em;
+  text-transform: uppercase; color: var(--on-ink-muted);
+}
+.links { list-style: none; display: flex; gap: 1.25rem; }
+.links a {
+  display: inline-flex; align-items: center; min-height: 44px;
+  font-family: var(--font-mono), monospace; font-size: 12px; letter-spacing: .12em;
+  text-transform: uppercase; color: var(--on-ink-2); text-decoration: none;
+}
+.links a:hover { color: var(--on-ink); text-decoration: underline; text-decoration-color: var(--red); text-underline-offset: 4px; }

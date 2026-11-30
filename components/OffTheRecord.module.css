@@ -1,0 +1,119 @@
+/* Lifestyle register: a magazine profile clipped into the file, set in the editorial serif. */
+
+.layout { display: grid; gap: 2.5rem; }
+@media (min-width: 960px) {
+  .layout { grid-template-columns: minmax(0, 1.7fr) minmax(280px, 1fr); align-items: start; gap: 3rem; }
+}
+
+.clipping {
+  position: relative;
+  background: #fbf8f2;
+  border: 1px solid var(--rule);
+  box-shadow: var(--shadow-1);
+  padding: 2.25rem clamp(1.25rem, 4vw, 2.75rem) 2.25rem;
+  transform: rotate(-.4deg);
+}
+.tape {
+  position: absolute; top: -11px; width: 90px; height: 22px;
+  background: rgba(255, 235, 150, .65);
+}
+.tapeL { left: 22px; transform: rotate(-4deg); }
+.tapeR { right: 22px; transform: rotate(3deg); }
+
+.kicker {
+  font-family: var(--font-mono), monospace; font-size: 12px; font-weight: 700;
+  letter-spacing: .2em; text-transform: uppercase; color: var(--red);
+}
+.headline {
+  margin-top: .6rem;
+  font-family: var(--font-serif), Georgia, serif; font-weight: 600;
+  font-size: clamp(34px, 5.5vw, 58px); line-height: 1.02; letter-spacing: -.015em;
+  font-variation-settings: 'opsz' 144;
+  color: var(--text);
+}
+.deck {
+  margin-top: .85rem; max-width: 30em;
+  font-family: var(--font-serif), Georgia, serif; font-style: italic;
+  font-size: clamp(18px, 2vw, 21px); line-height: 1.45; color: var(--text-2);
+  text-wrap: pretty;
+}
+
+.story {
+  margin-top: 1.75rem; padding-top: 1.5rem; border-top: 1px solid var(--rule);
+  font-family: var(--font-serif), Georgia, serif; font-size: 17px; line-height: 1.7; color: var(--text-2);
+}
+@media (min-width: 720px) {
+  .story { column-count: 2; column-gap: 2.25rem; }
+}
+.story p + p { margin-top: 1rem; }
+.story p:first-child::first-letter {
+  float: left; margin: .08em .1em 0 0;
+  font-size: 3.6em; line-height: .8; font-weight: 600;
+  color: var(--red);
+}
+
+.quote {
+  margin-top: 2rem; padding: 1.25rem 0 0;
+  border-top: 3px solid var(--ink);
+}
+.quote p {
+  font-family: var(--font-serif), Georgia, serif; font-style: italic; font-weight: 500;
+  font-size: clamp(24px, 3.2vw, 34px); line-height: 1.2; color: var(--text);
+}
+.quote p::before { content: "\201C"; color: var(--red); margin-right: .05em; }
+.quote p::after { content: "\201D"; color: var(--red); margin-left: .05em; }
+
+/* ---------- surveillance log ---------- */
+.log {
+  background: var(--paper);
+  border: 1px solid var(--rule);
+  box-shadow: var(--shadow-1);
+  transform: rotate(.8deg);
+}
+.logHead {
+  display: flex; justify-content: space-between; gap: 1rem;
+  padding: .7rem 1rem; background: var(--ink);
+  font-family: var(--font-mono), monospace; font-size: 11px; letter-spacing: .14em;
+  text-transform: uppercase; color: var(--on-ink-muted);
+}
+.logHead h3 { font-size: inherit; font-weight: 700; color: var(--on-ink-2); }
+.log ol { list-style: none; padding: .5rem 1.1rem 1rem; }
+.log li {
+  display: grid; grid-template-columns: 5.5em 1fr; gap: .75rem;
+  padding: .8rem 0; border-bottom: 1px dashed var(--rule);
+  font-family: var(--font-mono), monospace; font-size: 13px; line-height: 1.55; color: var(--text-2);
+}
+.log li:last-child { border-bottom: 0; }
+.time { font-weight: 700; color: var(--red-text); }
+
+/* ---------- facts and interests ---------- */
+.facts {
+  display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  margin-top: 3rem; border-top: 1px solid var(--rule); border-bottom: 1px solid var(--rule);
+}
+.facts > div { padding: 1rem 1rem 1rem 0; }
+.facts dt {
+  font-family: var(--font-mono), monospace; font-size: 11px; letter-spacing: .16em;
+  text-transform: uppercase; color: var(--muted);
+}
+.facts dd {
+  margin-top: .3rem;
+  font-family: var(--font-serif), Georgia, serif; font-size: 18px; line-height: 1.4; color: var(--text);
+}
+
+.interests { margin-top: 2rem; }
+.interestsLabel {
+  font-family: var(--font-mono), monospace; font-size: 11px; letter-spacing: .16em;
+  text-transform: uppercase; color: var(--muted); margin-bottom: .85rem;
+}
+.interests ul { list-style: none; display: flex; flex-wrap: wrap; gap: .7rem; }
+.interests li {
+  font-family: var(--font-typewriter), serif; font-size: 14px; letter-spacing: .06em;
+  color: var(--red-text); border: 2px solid currentColor;
+  padding: 3px 10px; transform: rotate(var(--rot, 0deg));
+}
+
+@media (max-width: 520px) {
+  .clipping, .log { transform: none; }
+  .log li { grid-template-columns: 1fr; gap: .1rem; }
+}
